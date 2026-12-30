@@ -6,6 +6,7 @@
 #include "Define.h"
 #include "GossipDef.h"
 #include "Player.h"
+#include "PlayerMovementMgr.h"
 #include "ScriptMgr.h"
 
 enum class KeepOutConfig
@@ -41,12 +42,12 @@ void teleportPlayer(Player* player)
     if (player->GetTeamId() == TEAM_HORDE)
     {
         /* Orgrimmar */
-        player->TeleportTo(1, 1629.85f, -4373.64f, 31.5573f, 3.69762f);
+        player->GetMovementMgr().TeleportTo(1, 1629.85f, -4373.64f, 31.5573f, 3.69762f);
     }
     else
     {
         /* Stormwind */
-        player->TeleportTo(0, -8833.38f, 628.628f, 94.0066f, 1.06535f);
+        player->GetMovementMgr().TeleportTo(0, -8833.38f, 628.628f, 94.0066f, 1.06535f);
     }
     ChatHandler(player->GetSession()).PSendSysMessage("You have gone to a forbidden place your actions have been logged.");
 }
